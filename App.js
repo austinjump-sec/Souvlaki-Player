@@ -8,7 +8,7 @@ import {
   TouchableOpacity,
   View,
   Animated,
-
+  useWindowDimensions,
 } from 'react-native';
 import { Audio } from 'expo-av';
 import * as FileSystem from 'expo-file-system/legacy';
@@ -117,6 +117,8 @@ function FloatingHearts({ active }) {
   );
 }
 export default function App() {
+  const { width, height } = useWindowDimensions();
+  const isMobile = width < 600;
   const [sound, setSound] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -220,8 +222,28 @@ export default function App() {
       imageStyle={styles.backgroundImage}
       resizeMode="cover"
     >
-      <SafeAreaView style={styles.overlay}>
-        <View style={styles.stardewBox}>
+      <SafeAreaView
+        style={[
+          styles.overlay,
+          {
+            paddingHorizontal: isMobile ? 12 : 24,
+            paddingTop: isMobile ? 12 : 24,
+            paddingBottom: isMobile ? 12 : 24,
+            justifyContent: isMobile && height > 560 ? 'center' : 'flex-start',
+          },
+        ]}
+      >
+        <View
+          style={[
+            styles.stardewBox,
+            {
+              width: '100%',
+              maxWidth: 520,
+              alignSelf: 'center',
+              marginTop: isMobile ? 0 : 12,
+            },
+          ]}
+        >
           <View style={styles.innerBorder}>
           <Text style={styles.signature}>For Lily Van Zee ♥</Text>
           <FloatingHearts active={isPlaying} />
