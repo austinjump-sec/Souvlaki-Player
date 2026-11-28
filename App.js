@@ -34,6 +34,86 @@ const formatTime = (millis) => {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 };
 
+const HEART_POSITIONS = [10, 30, 50, 70, 90];
+
+function FloatingHearts({ active }) {
+  const progressValues = useRef(
+    HEART_POSITIONS.map(() => new Animated.Value(0))
+  ).current;
+
+  useEffect(() => {
+    if (!active) {
+      progressValues.forEach((value) => value.setValue(0));
+      return;
+    }
+
+    const animations = progressValues.map((progress, index) => {
+      const animation = Animated.loop(
+        Animated.sequence([
+          Animated.delay(index * 300),
+
+          Animated.timing(progress, {
+            toValue: 1,
+            duration: 1700,
+            useNativeDriver: true,
+          }),
+
+          Animated.timing(progress, {
+            toValue: 0,
+            duration: 0,
+            useNativeDriver: true,
+          }),
+        ])
+      );
+
+      animation.start();
+      return animation;
+    });
+
+    return () => {
+      animations.forEach((animation) => animation.stop());
+      progressValues.forEach((value) => value.setValue(0));
+    };
+  }, [active, progressValues]);
+
+  return (
+    <View pointerEvents="none" style={styles.heartsContainer}>
+      {progressValues.map((progress, index) => {
+        const translateY = progress.interpolate({
+          inputRange: [0, 1],
+          outputRange: [5, -110],
+        });
+
+        const opacity = progress.interpolate({
+          inputRange: [0, 0.12, 0.75, 1],
+          outputRange: [0, 0.95, 0.5, 0],
+        });
+
+        const scale = progress.interpolate({
+          inputRange: [0, 0.3, 1],
+          outputRange: [0.5, 1, 1.2],
+        });
+
+        return (
+          <Animated.Text
+            key={index}
+            style={[
+              styles.floatingHeart,
+              {
+                left: `${HEART_POSITIONS[index]}%`,
+                opacity,
+                transform: [{ translateY }, { scale }],
+                fontSize: 15 + (index % 3) * 4,
+              },
+            ]}
+          >
+            ♥
+          </Animated.Text>
+        );
+      })}
+    </View>
+  );
+}
 export default function App() {
   const [sound, setSound] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -141,6 +221,8 @@ export default function App() {
       <SafeAreaView style={styles.overlay}>
         <View style={styles.stardewBox}>
           <View style={styles.innerBorder}>
+          <FloatingHearts active={isPlaying} />
+
             <View style={styles.headerRow}>
               <View style={styles.vinylBadge}>
                 <Text style={styles.vinylText}>{isPlaying ? '♫' : '❚❚'}</Text>
@@ -209,4 +291,22 @@ const styles = StyleSheet.create({
   pixelBtn: { flex: 1, backgroundColor: '#D99B52', borderWidth: 2, borderColor: '#3B1725', paddingVertical: 8, alignItems: 'center' },
   playBtn: { flex: 2, backgroundColor: '#E49BE0' },
   btnText: { fontFamily: 'monospace', fontSize: 13, fontWeight: 'bold', color: '#2B111A' },
+    heartsContainer: {
+  position: 'absolute',
+  top: 0,
+  left: 0,
+  right: 0,
+  bottom: 0,
+  overflow: 'hidden',
+  zIndex: 0,
+},
+
+floatingHeart: {
+  position: 'absolute',
+  bottom: 8,
+  color: '#E49BE0',
+  fontWeight: 'bold',
+  textShadowColor: '#E49BE0',
+  textShadowRadius: 5,
+},
 });
