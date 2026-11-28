@@ -223,6 +223,7 @@ export default function App() {
       <SafeAreaView style={styles.overlay}>
         <View style={styles.stardewBox}>
           <View style={styles.innerBorder}>
+          <Text style={styles.signature}>For Lily Van Zee ♥</Text>
           <FloatingHearts active={isPlaying} />
 
             <View style={styles.headerRow}>
@@ -310,5 +311,15 @@ floatingHeart: {
   fontWeight: 'bold',
   textShadowColor: '#E49BE0',
   textShadowRadius: 5,
+},
+signature: {
+  position: 'absolute',
+  top: 8,
+  right: 12,
+  color: '#C62828',
+  fontFamily: 'cursive',
+  fontSize: 18,
+  fontStyle: 'italic',
+  zIndex: 10,
 },
 });
