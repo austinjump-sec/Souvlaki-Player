@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "react-native-paper": "4.9.2",
+    "@expo/vector-icons": "^15.0.3",
+    "expo-av": "~16.0.8",
+    "expo-file-system/legacy": "~19.0.24",
+    "expo-file-system": "~19.0.24"
+  }
+}
