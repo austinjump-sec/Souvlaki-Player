@@ -12,7 +12,8 @@ import {
 } from 'react-native';
 import { Audio } from 'expo-av';
 import * as FileSystem from 'expo-file-system/legacy';
-
+const BACKGROUND_IDLE = require('./background.jpg');
+const BACKGROUND_ACTIVE = require('./backgroundactive.jpg');
 const BASE_URL = 'https://dn720308.ca.archive.org/0/items/souvlaki_202305/';
 const TRACKLIST = [
   { id: '1', title: 'Alison', duration: '3:51', file: `${BASE_URL}01 - Alison.mp3` },
@@ -217,7 +218,11 @@ export default function App() {
 
   return (
     <ImageBackground
-      source={require('./background.jpg')}
+      source={
+  isPlaying
+    ? require('./backgroundactive.jpg')
+    : require('./background.jpg')
+}
       style={styles.background}
       imageStyle={styles.backgroundImage}
       resizeMode="cover"
