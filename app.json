@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "Souvlaki Player",
+    "slug": "souvlaki-player",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "platforms": ["android", "ios", "web"],
+    "userInterfaceStyle": "automatic",
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "experiments": {
+      "baseUrl": "/Souvlaki-Player"
+    }
+  }
+}
