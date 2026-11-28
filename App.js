@@ -7,6 +7,8 @@ import {
   Text,
   TouchableOpacity,
   View,
+  Animated,
+
 } from 'react-native';
 import { Audio } from 'expo-av';
 import * as FileSystem from 'expo-file-system/legacy';
