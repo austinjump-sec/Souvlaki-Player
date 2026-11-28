@@ -12,7 +12,6 @@
     "expo": "~54.0.0",
     "expo-av": "~16.0.8",
     "expo-file-system": "~19.0.24",
-    "expo-file-system/legacy": "~19.0.24",
     "react": "19.1.0",
     "react-native": "0.81.5",
     "react-native-paper": "4.9.2"
